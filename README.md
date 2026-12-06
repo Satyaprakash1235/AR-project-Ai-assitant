@@ -54,33 +54,38 @@
 
 ## System Architecture
 
+![EduAR AI System Architecture](docs/screenshots/00-system-architecture.png)
+
+<details>
+<summary>View Interactive Mermaid Diagram</summary>
+
 ```mermaid
-flowchart TB
-    subgraph Client["Frontend SPA (React + TypeScript + Vite + Tailwind + Shadcn UI)"]
-        UI["Landing / Auth / Dashboard / Profile"]
-        R3F["3D Inspector & Live Animations (Three.js + R3F)"]
-        AR["MindAR Camera Studio (Single & Multi-Marker + Custom GLB Upload)"]
-        TutorUI["Gemini AI Tutor (Chat + Voice STT + TTS)"]
-        QuizUI["Interactive Quiz Runner & Review"]
-        Charts["Progress Analytics (Recharts)"]
+graph TB
+    subgraph Client[Frontend SPA - React TypeScript Vite Tailwind]
+        UI[Portal and Dashboard]
+        R3F[3D Inspector and Animations]
+        AR[MindAR Camera Studio]
+        TutorUI[Voice AI Tutor Panel]
+        QuizUI[Interactive Quiz Arena]
+        Charts[Progress Analytics]
     end
 
-    subgraph Assets["Static 3D & AR Assets (frontend/public)"]
-        GLB["6 Multi-Part GLB Models (/models/*.glb)"]
-        MIND["6 High-Feature Marker PNGs & Printable Sheet (/markers/*)"]
+    subgraph Assets[Static 3D and AR Assets]
+        GLB[6 Multi-Part GLB Models]
+        MIND[6 MindAR Marker Cards]
     end
 
-    subgraph Backend["Backend API (Python FastAPI)"]
-        AuthAPI["/api/auth & /api/users (JWT + bcrypt)"]
-        LessonAPI["/api/lessons (Catalog & Hotspots)"]
-        AIAPI["/api/ai (Context-Aware Tutor & History)"]
-        QuizAPI["/api/quizzes (Generate, Grade, Explain)"]
-        ProgAPI["/api/progress (Analytics & Completion)"]
+    subgraph Backend[Backend API - Python FastAPI]
+        AuthAPI[Auth and Users Router]
+        LessonAPI[Lessons Catalog Router]
+        AIAPI[AI Tutor Router]
+        QuizAPI[Quizzes Router]
+        ProgAPI[Progress Analytics Router]
     end
 
-    subgraph External["AI & Persistence"]
-        Gemini["Google Gemini API (gemini-2.5-flash)"]
-        Mongo["MongoDB (motor async driver)"]
+    subgraph External[AI and Persistence]
+        Gemini[Google Gemini 2.5 Flash]
+        Mongo[MongoDB Motor Async]
     end
 
     R3F --> GLB
@@ -100,6 +105,8 @@ flowchart TB
     QuizAPI --> Gemini
     QuizAPI --> Mongo
 ```
+
+</details>
 
 ---
 
