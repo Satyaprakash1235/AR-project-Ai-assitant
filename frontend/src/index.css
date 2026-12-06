@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 47.4% 11.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+    --primary: 238 82% 58%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 32% 93%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 214 32% 94%;
+    --muted-foreground: 215.4 16.3% 44%;
+    --accent: 192 91% 92%;
+    --accent-foreground: 198 85% 24%;
+    --destructive: 0 84.2% 58%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 26% 88%;
+    --input: 214.3 26% 88%;
+    --ring: 238 82% 58%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 224 44% 7%;
+    --foreground: 213 31% 94%;
+    --card: 223 39% 11%;
+    --card-foreground: 213 31% 94%;
+    --popover: 223 39% 11%;
+    --popover-foreground: 213 31% 94%;
+    --primary: 235 86% 68%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 222 32% 17%;
+    --secondary-foreground: 213 31% 94%;
+    --muted: 222 32% 16%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 196 64% 18%;
+    --accent-foreground: 190 95% 76%;
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 28% 20%;
+    --input: 222 28% 20%;
+    --ring: 235 86% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.glass-panel {
+  @apply bg-card/80 backdrop-blur-xl border border-border/70 shadow-lg;
+}
+
+.hero-mesh {
+  background-image:
+    radial-gradient(at 14% 18%, hsla(238, 86%, 64%, 0.22) 0px, transparent 48%),
+    radial-gradient(at 84% 16%, hsla(190, 92%, 52%, 0.18) 0px, transparent 44%),
+    radial-gradient(at 52% 88%, hsla(280, 82%, 62%, 0.14) 0px, transparent 52%);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/40;
+}
+

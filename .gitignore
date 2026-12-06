@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Builds
+frontend/dist/
+
+# Environment & Local Data
+.env
+backend/.env
+frontend/.env
+backend/data/local_mongo_snapshot.json
+
+# OS / Editor
+.DS_Store
+*.log
+
